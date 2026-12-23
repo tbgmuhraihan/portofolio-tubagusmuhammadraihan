@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AdVibe Analytics Assistant</title>
+    <!-- Google Fonts: Plus Jakarta Sans for an elegant, modern, premium look -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            DEFAULT: '#112240',
+                            light: '#1A365D',
+                        },
+                        slateGray: {
+                            DEFAULT: '#64748B',
+                            border: '#E2E8F0',
+                        },
+                        beige: {
+                            DEFAULT: '#FDFBF7',
+                            dark: '#F3EFE6',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(17, 34, 64, 0.08)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .fade-in-up {
+            animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Custom AI Output Styles */
+        #ai-content h3 {
+            color: #112240;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+            border-bottom: 1px solid #E2E8F0;
+            padding-bottom: 0.5rem;
+        }
+        #ai-content h3:first-child {
+            margin-top: 0;
+        }
+        #ai-content p {
+            color: #475569;
+            margin-bottom: 1rem;
+            line-height: 1.7;
+            font-size: 1rem;
+        }
+        #ai-content ul {
+            list-style-type: none;
+            padding-left: 0;
+            margin-bottom: 1.5rem;
+        }
+        #ai-content li {
+            color: #475569;
+            margin-bottom: 0.875rem;
+            position: relative;
+            padding-left: 1.75rem;
+            line-height: 1.6;
+        }
+        #ai-content li::before {
+            content: '✦';
+            position: absolute;
+            left: 0;
+            color: #112240;
+            font-size: 1rem;
+        }
+        #ai-content strong {
+            color: #112240;
+            font-weight: 600;
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            border: 3px solid rgba(226, 232, 240, 0.5);
+            border-top: 3px solid #112240;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-white text-navy min-h-screen flex flex-col antialiased selection:bg-navy selection:text-white">
+
+    <main class="flex-grow flex flex-col items-center w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        
+        <header class="text-center mb-12 w-full">
+            <h1 class="text-4xl sm:text-5xl font-bold tracking-tight mb-4 text-navy">
+                AdVibe Analytics Assistant
+            </h1>
+            <p class="text-lg sm:text-xl text-slateGray font-medium max-w-2xl mx-auto">
+                Stop Ad Bleeding & Optimize Your Digital Business ROAS
+            </p>
+        </header>
+
+        <div class="bg-beige w-full rounded-3xl p-8 sm:p-10 shadow-soft border border-slateGray-border mb-8">
+            <form id="analytics-form" class="space-y-8">
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
+                    
+                    <div class="flex flex-col space-y-2">
+                        <label for="ad-spend" class="text-sm font-semibold text-navy tracking-wide">
+                            Total Biaya Iklan
+                        </label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slateGray font-medium">Rp</span>
+                            <input type="text" inputmode="numeric" id="ad-spend" required placeholder="0" 
+                                class="dynamic-number w-full pl-12 pr-4 py-3.5 bg-white border border-slateGray-border rounded-xl text-navy font-medium focus:outline-none focus:ring-2 focus:ring-navy focus:border-transparent transition-all duration-200">
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col space-y-2">
+                        <label for="sales" class="text-sm font-semibold text-navy tracking-wide">
+                            Total Konversi Penjualan
+                        </label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slateGray font-medium">Rp</span>
+                            <input type="text" inputmode="numeric" id="sales" required placeholder="0" 
+                                class="dynamic-number w-full pl-12 pr-4 py-3.5 bg-white border border-slateGray-border rounded-xl text-navy font-medium focus:outline-none focus:ring-2 focus:ring-navy focus:border-transparent transition-all duration-200">
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col space-y-2">
+                        <label for="impressions" class="text-sm font-semibold text-navy tracking-wide">
+                            Jumlah Impresi / Tayangan
+                        </label>
+                        <input type="text" inputmode="numeric" id="impressions" required placeholder="0" 
+                            class="dynamic-number w-full px-4 py-3.5 bg-white border border-slateGray-border rounded-xl text-navy font-medium focus:outline-none focus:ring-2 focus:ring-navy focus:border-transparent transition-all duration-200">
+                    </div>
+
+                    <div class="flex flex-col space-y-2">
+                        <label for="clicks" class="text-sm font-semibold text-navy tracking-wide">
+                            Jumlah Klik
+                        </label>
+                        <input type="text" inputmode="numeric" id="clicks" required placeholder="0" 
+                            class="dynamic-number w-full px-4 py-3.5 bg-white border border-slateGray-border rounded-xl text-navy font-medium focus:outline-none focus:ring-2 focus:ring-navy focus:border-transparent transition-all duration-200">
+                    </div>
+
+                </div>
+
+                <button type="submit" id="submit-btn"
+                    class="w-full py-4 px-6 bg-navy text-white text-base sm:text-lg font-semibold rounded-xl hover:bg-navy-light transform hover:-translate-y-1 hover:shadow-lg transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-navy/30 flex justify-center items-center">
+                    <span>Hitung Performa & Saran Strategi</span>
+                </button>
+            </form>
+        </div>
+
+        <div id="output-dashboard" class="w-full hidden opacity-0 transition-opacity duration-500">
+            <div class="bg-beige w-full rounded-3xl p-8 sm:p-10 shadow-soft border border-slateGray-border">
+                
+                <h2 class="text-2xl font-bold text-navy mb-6 border-b border-slateGray-border pb-4">Diagnostic Results</h2>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
+                    <div class="bg-white p-6 rounded-2xl border border-slateGray-border flex flex-col justify-center items-start">
+                        <span class="text-sm font-semibold text-slateGray uppercase tracking-wider mb-1">Click-Through Rate (CTR)</span>
+                        <div class="flex items-baseline space-x-2">
+                            <span id="result-ctr" class="text-4xl font-bold text-navy">0.00%</span>
+                        </div>
+                        <p id="ctr-status" class="text-sm mt-2 font-medium"></p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl border border-slateGray-border flex flex-col justify-center items-start">
+                        <span class="text-sm font-semibold text-slateGray uppercase tracking-wider mb-1">Return on Ad Spend (ROAS)</span>
+                        <div class="flex items-baseline space-x-2">
+                            <span id="result-roas" class="text-4xl font-bold text-navy">0.00x</span>
+                        </div>
+                        <p id="roas-status" class="text-sm mt-2 font-medium"></p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slateGray-border relative shadow-sm">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <svg class="w-7 h-7 text-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                        <h3 class="text-xl font-bold text-navy">Saran Strategi</h3>
+                    </div>
+                    
+                    <div id="ai-loading" class="flex flex-col items-center justify-center py-10 space-y-4">
+                        <div class="spinner"></div>
+                        <p class="text-slateGray font-medium animate-pulse text-center">
+                            Menganalisis metrik periklanan Anda...<br>
+                            <span class="text-sm font-normal">Menghasilkan strategi optimasi kustom.</span>
+                        </p>
+                    </div>
+
+                    <div id="ai-content" class="hidden"></div>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // Automatic Number Formatting Logic (Rupiah & Thousands Separator)
+        document.querySelectorAll('.dynamic-number').forEach(input => {
+            input.addEventListener('input', function(e) {
+                // Strip all non-numeric characters
+                let rawValue = e.target.value.replace(/[^0-9]/g, '');
+                if (rawValue === '') {
+                    e.target.value = '';
+                } else {
+                    // Format with Indonesian locale (dots as thousand separator)
+                    e.target.value = parseInt(rawValue, 10).toLocaleString('id-ID');
+                }
+            });
+        });
+
+        // Helper function to extract clean integers from formatted inputs
+        function getCleanNumber(id) {
+            const val = document.getElementById(id).value.replace(/\./g, '');
+            return parseInt(val, 10) || 0;
+        }
+
+        document.getElementById('analytics-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            // Extract Clean Values
+            const adSpend = getCleanNumber('ad-spend');
+            const sales = getCleanNumber('sales');
+            const impressions = getCleanNumber('impressions');
+            const clicks = getCleanNumber('clicks');
+
+            // Math Logic
+            let ctr = impressions > 0 ? (clicks / impressions) * 100 : 0;
+            let roas = adSpend > 0 ? (sales / adSpend) : 0;
+
+            // Update UI Math Results
+            document.getElementById('result-ctr').textContent = ctr.toFixed(2) + '%';
+            document.getElementById('result-roas').textContent = roas.toFixed(2) + 'x';
+
+            const ctrStatus = document.getElementById('ctr-status');
+            if (ctr < 1 && impressions > 0) {
+                ctrStatus.textContent = "CTR rendah. Konten iklan kurang menarik audiens.";
+                ctrStatus.className = "text-sm mt-2 font-medium text-red-500";
+            } else if (impressions === 0) {
+                ctrStatus.textContent = "Belum ada data tayangan.";
+                ctrStatus.className = "text-sm mt-2 font-medium text-slateGray";
+            } else {
+                ctrStatus.textContent = "CTR terlihat sehat. Pertahankan!";
+                ctrStatus.className = "text-sm mt-2 font-medium text-green-600";
+            }
+
+            const roasStatus = document.getElementById('roas-status');
+            if (roas < 1 && adSpend > 0) {
+                roasStatus.textContent = "Indikasi Boncos: Pengeluaran lebih besar dari pemasukan.";
+                roasStatus.className = "text-sm mt-2 font-medium text-red-500";
+            } else if (adSpend === 0) {
+                roasStatus.textContent = "Belum ada data biaya iklan.";
+                roasStatus.className = "text-sm mt-2 font-medium text-slateGray";
+            } else {
+                roasStatus.textContent = "Profitabel: Iklan menghasilkan keuntungan positif.";
+                roasStatus.className = "text-sm mt-2 font-medium text-green-600";
+            }
+
+            // Dashboard & Loading State Management
+            const dashboard = document.getElementById('output-dashboard');
+            const aiLoading = document.getElementById('ai-loading');
+            const aiContent = document.getElementById('ai-content');
+            const submitBtn = document.getElementById('submit-btn');
+            
+            dashboard.classList.remove('hidden');
+            void dashboard.offsetWidth; // Trigger reflow
+            dashboard.classList.add('fade-in-up');
+            dashboard.classList.remove('opacity-0');
+
+            aiLoading.classList.remove('hidden');
+            aiLoading.classList.add('flex');
+            aiContent.classList.add('hidden');
+            aiContent.innerHTML = '';
+            
+            submitBtn.disabled = true;
+            submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
+
+            setTimeout(() => {
+                dashboard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 100);
+
+            // Log Structured Prompt for AI Studio Sandbox Environment
+            const systemPromptLog = `Data Input: Biaya= ${adSpend}, Impresi= ${impressions}, Klik= ${clicks}, Penjualan= ${sales}. Hitung diagnosis masalah utama, 3 langkah perbaikan taktis (actionable strategy), dan estimasi dampak bisnis dalam Bahasa Indonesia.`;
+            console.log(systemPromptLog);
+
+            // Show rule-based advice after a short delay (1.5 seconds)
+            setTimeout(() => {
+                let diagnosticHtml = '';
+
+                if (impressions === 0 || adSpend === 0) {
+                    diagnosticHtml = `
+                        <h3>Deteksi Masalah Utama</h3>
+                        <p>Data metrik yang Anda masukkan saat ini belum mencukupi untuk menarik kesimpulan diagnostik yang solid. Pastikan jumlah tayangan, klik, biaya iklan, dan penjualan sudah terisi dengan angka yang valid untuk dianalisa.</p>
+
+                        <h3>Actionable Strategy</h3>
+                        <ul>
+                            <li><strong>Langkah 1:</strong> Biarkan iklan Anda mengumpulkan lebih banyak data fase pembelajaran (learning phase) terlebih dahulu.</li>
+                            <li><strong>Langkah 2:</strong> Pastikan seluruh pixel tracking atau konversi pada website Anda menyala dan mencatat peristiwa dengan akurat.</li>
+                            <li><strong>Langkah 3:</strong> Kembali perbarui data ini setelah iklan menghabiskan anggaran secara signifikan untuk mendeteksi pola.</li>
+                        </ul>
+
+                        <h3>Estimasi Dampak Bisnis</h3>
+                        <p>Mengambil keputusan terlalu dini berisiko membunuh iklan yang sebenarnya berpotensi sukses. Menunggu pengumpulan data yang matang akan menghemat anggaran Anda dari eksperimen yang tidak perlu.</p>
+                    `;
+                }
+                // Scenario C: Profitable Growth 
+                else if (roas >= 1) {
+                    diagnosticHtml = `
+                        <h3>Deteksi Masalah Utama</h3>
+                        <p>Kabar sangat baik! Kampanye iklan Anda saat ini mencatatkan performa gemilang dengan <strong>Skala Kampanye Efisien</strong> (ROAS ${roas.toFixed(2)}x). Iklan ini sangat profitabel dan telah menghasilkan penjualan sebesar Rp ${sales.toLocaleString('id-ID')}. Tantangan Anda sekarang bukanlah menghentikan kerugian, melainkan memaksimalkan potensi margin keuntungannya secara eksponensial.</p>
+
+                        <h3>Actionable Strategy</h3>
+                        <ul>
+                            <li><strong>Langkah 1:</strong> Lakukan peningkatan anggaran secara aman (Vertical Scaling). Naikkan budget harian sebesar 15-20% setiap 2-3 hari untuk menjaga kestabilan algoritma <em>machine learning</em> agar tidak ter-reset.</li>
+                            <li><strong>Langkah 2:</strong> Gunakan data pemenang ini untuk membuat audiens serupa (Lookalike Audience 1-2%) berdasarkan basis data pengunjung yang berhasil melakukan transaksi checkout.</li>
+                            <li><strong>Langkah 3:</strong> Terapkan strategi <em>Upsell/Cross-sell</em> pada halaman setelah pembayaran (Thank You Page) untuk meningkatkan Average Order Value (AOV) tanpa menambah sepeser pun biaya akuisisi iklan.</li>
+                        </ul>
+
+                        <h3>Estimasi Dampak Bisnis</h3>
+                        <p>Menunda proses <em>scaling</em> berarti Anda memberikan celah bagi kompetitor untuk merebut pangsa pasar yang siap membeli. Eksekusi strategi pertumbuhan ini dapat mendongkrak omzet secara masif sambil tetap mempertahankan metrik margin profit yang tebal bagi bisnis digital Anda.</p>
+                    `;
+                } 
+                // Scenario A: Bad Creative / Low CTR
+                else if (ctr < 1) {
+                    diagnosticHtml = `
+                        <h3>Deteksi Masalah Utama</h3>
+                        <p>Berdasarkan metrik, kampanye ini mengalami masalah serius pada <strong>Kualitas Kreatif Konten & Copywriting Judul yang Lemah</strong> (CTR hanya ${ctr.toFixed(2)}%). Tingkat interaksi audiens sangat rendah; iklan Anda tayang sebanyak ${impressions.toLocaleString('id-ID')} kali, namun gagal menghentikan audiens melakukan <em>scrolling</em> untuk mengklik tautan Anda.</p>
+
+                        <h3>Actionable Strategy</h3>
+                        <ul>
+                            <li><strong>Langkah 1:</strong> Segera lakukan A/B Testing visual (gambar/video). Buat 3 variasi kreatif baru dengan visual yang lebih mencolok (<em>pattern interrupt</em>) khususnya di 3 detik pertama video Anda.</li>
+                            <li><strong>Langkah 2:</strong> Tulis ulang <em>hook</em> atau judul copywriting utama Anda. Fokus pada penyelesaian langsung atas "rasa sakit" (<em>pain points</em>) yang paling dihindari oleh pelanggan Anda.</li>
+                            <li><strong>Langkah 3:</strong> Hentikan (<em>pause</em>) seketika materi iklan statis saat ini yang telah menyedot biaya Rp ${adSpend.toLocaleString('id-ID')} tanpa menghasilkan jumlah klik yang memadai.</li>
+                        </ul>
+
+                        <h3>Estimasi Dampak Bisnis</h3>
+                        <p>Jika dibiarkan, Anda akan terus menerus membayar biaya impresi (CPM) mahal tanpa mendapatkan <em>traffic</em> nyata ke toko Anda. Dengan memperbaiki rasio klik (CTR) menjadi di atas 1-2%, Anda dapat menurunkan biaya per klik (CPC) secara tajam dan melipatgandakan jumlah pengunjung masuk dengan menggunakan besaran anggaran yang sama.</p>
+                    `;
+                } 
+                // Scenario B: Bad Landing Page / Leaky Funnel (High CTR, Low ROAS)
+                else {
+                    diagnosticHtml = `
+                        <h3>Deteksi Masalah Utama</h3>
+                        <p>Iklan Anda berhasil menarik perhatian audiens secara efektif (CTR sehat di angka ${ctr.toFixed(2)}%), namun terjadi <strong>Kebocoran Landing Page / Alur Konversi Website</strong> yang fatal (ROAS boncos di ${roas.toFixed(2)}x). Dari total ${clicks.toLocaleString('id-ID')} klik yang masuk, sangat sedikit pengunjung yang berujung melakukan transaksi. Uang Anda habis terbuang pada klik "kosong" yang tidak menjadi pelanggan riil.</p>
+
+                        <h3>Actionable Strategy</h3>
+                        <ul>
+                            <li><strong>Langkah 1:</strong> Optimasi kecepatan <em>loading</em> website Anda secepatnya. Data menunjukan mayoritas pengunjung akan langsung pergi (<em>bounce</em>) jika halaman terbuka lebih dari 3 detik di perangkat mobile.</li>
+                            <li><strong>Langkah 2:</strong> Kurangi hambatan psikologis saat pengunjung berada di keranjang belanja (<em>checkout friction</em>). Sederhanakan formulir input dan pastikan tombol "Beli Sekarang" (Call-to-Action) menonjol dan bekerja sempurna.</li>
+                            <li><strong>Langkah 3:</strong> Perjelas penawaran nilai (Offer Clarity). Pastikan janji promo atau produk yang Anda iklankan di media sosial relevan dan persis selaras dengan informasi pertama yang mereka baca di <em>Landing Page</em>.</li>
+                        </ul>
+
+                        <h3>Estimasi Dampak Bisnis</h3>
+                        <p>Sistem mencatat Anda berpotensi membuang sia-sia dana Rp ${adSpend.toLocaleString('id-ID')} murni karena masalah teknis dan psikologis di halaman penawaran. Dengan menyumbat kebocoran alur konversi ini, Anda dapat langsung mengubah trafik "hangat" yang sudah ada menjadi mesin cetak transaksi dan mengangkat margin ROAS ke fase profitabel dalam hitungan 2-3 hari.</p>
+                    `;
+                }
+
+                // Inject and reveal content
+                aiContent.innerHTML = diagnosticHtml;
+                
+                aiLoading.classList.remove('flex');
+                aiLoading.classList.add('hidden');
+                
+                aiContent.classList.remove('hidden');
+                aiContent.classList.add('fade-in-up');
+
+                // Re-enable button
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('opacity-75', 'cursor-not-allowed');
+
+            }, 1500); // 1.5 second premium simulated delay
+        });
+    </script>
+</body>
+</html>

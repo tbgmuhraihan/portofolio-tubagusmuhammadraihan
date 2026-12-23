@@ -1,227 +1,210 @@
-
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio | Tubagus Muhammad Raihan</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap');
-        
-        body { 
-            font-family: 'Plus Jakarta Sans', sans-serif; 
-            background: linear-gradient(-45deg, #f0f7ff, #ffffff, #e6f0ff, #ffffff);
-            background-size: 400% 400%;
-            animation: gradientBG 15s ease infinite;
-            color: #1e293b;
-        }
-
-        @keyframes gradientBG {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        .glass-nav {
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(59, 130, 246, 0.1);
-        }
-
-        @keyframes profileFloat {
-            0% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-15px) rotate(1deg); }
-            100% { transform: translateY(0px) rotate(0deg); }
-        }
-        .animate-profile {
-            animation: profileFloat 5s ease-in-out infinite;
-        }
-
-        .project-card {
-            transition: all 0.3s ease;
-            background: rgba(255, 255, 255, 0.8);
-            border: 1px solid rgba(59, 130, 246, 0.1);
-            display: flex;
-            flex-direction: column;
-            height: 100%;
-        }
-
-        .project-card:hover {
-            transform: scale(1.02);
-            border-color: #3b82f6;
-            box-shadow: 0 20px 25px -5px rgba(59, 130, 246, 0.1);
-        }
-
-        .skill-card {
-            background: white;
-            border: 1px solid #e2e8f0;
-            transition: all 0.2s ease;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .skill-card:hover {
-            border-color: #3b82f6;
-            transform: translateY(-5px);
-            box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.1);
-        }
-
-        /* Custom Social Colors */
-        .color-gmail { color: #EA4335 !important; }
-        .color-instagram { color: #E4405F !important; }
-        .color-linkedin { color: #0A66C2 !important; }
-        .color-whatsapp { color: #25D366 !important; }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tubagus Muhammad Raihan | Websites and small software tools</title>
+  <meta name="description" content="Digital Business student in Indonesia who builds websites and small software tools. Open to remote freelance work.">
+  <meta property="og:title" content="Tubagus Muhammad Raihan">
+  <meta property="og:description" content="Websites, small software tools, and Indonesian language work.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
-<body class="text-slate-900">
+<body>
 
-    <nav class="fixed w-full z-50 glass-nav">
-        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
-            <div class="flex flex-col">
-                <span class="font-bold text-lg tracking-tight uppercase">Tubagus M. Raihan</span>
-                <span class="text-[10px] uppercase tracking-[3px] text-blue-600 font-bold leading-none">Portfolio</span>
-            </div>
-            <div class="hidden md:flex space-x-8 text-xs font-bold uppercase tracking-widest text-slate-500">
-                <a href="#home" class="hover:text-blue-600 transition">Home</a>
-                <a href="#about" class="hover:text-blue-600 transition">About</a>
-                <a href="#projects" class="hover:text-blue-600 transition">Projects</a>
-                <a href="#certification" class="hover:text-blue-600 transition">Certification</a>
-                <a href="#skills" class="hover:text-blue-600 transition">Skills</a>
-            </div>
+<header class="wrap top">
+  <a class="name" href="#top">Tubagus Muhammad Raihan</a>
+  <nav aria-label="Main">
+    <a href="#work" data-id="Proyek">Work</a>
+    <a href="#services" data-id="Jasa">Services</a>
+    <a href="#background" data-id="Profil">Background</a>
+    <a href="#contact" data-id="Kontak">Contact</a>
+  </nav>
+  <button class="lang" type="button" lang="id">Indonesia</button>
+</header>
+
+<main id="top">
+  <section class="wrap hero">
+    <div class="hero-text">
+      <h1 data-id="Saya membuat website dan aplikasi kecil yang berguna.">I build websites and small, useful software.</h1>
+      <p data-id="Saya Raihan, mahasiswa Bisnis Digital di Indonesia. Saya menggabungkan coding, alat AI, dan pemahaman bisnis, dan terbuka untuk pekerjaan freelance jarak jauh.">I'm Raihan, a Digital Business student in Indonesia. I combine coding, AI tools, and a business background, and I'm open to remote freelance work.</p>
+      <div class="actions">
+        <a class="button" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=muhraihan828@gmail.com" target="_blank" rel="noopener" data-id="Kirim email">Email me</a>
+        <a href="#work" data-id="Lihat proyek saya">See my work</a>
+      </div>
+    </div>
+    <img src="images/portrait.jpg" width="680" height="986" alt="Raihan in a blue Universitas Lampung jacket" data-id-alt="Raihan memakai jas almamater biru Universitas Lampung">
+  </section>
+
+  <section class="tinted" id="work">
+    <div class="wrap section">
+      <h2 data-id="Coba Smart Desk">Try the Smart Desk</h2>
+      <p class="lead" data-id="Meja yang mengatur lampu dan kipasnya sendiri, dan memberi peringatan saat kamu terlalu dekat dengan layar. Ini proyek tim untuk mata kuliah Internet of Things, dan saya menulis sebagian besar kodenya.">A desk that controls its own lamp and fan, and warns you when you sit too close to the screen. It was a team project for my Internet of Things course, and I wrote most of the code.</p>
+
+      <div class="desk">
+        <div>
+          <p data-id="Sensor gerak memeriksa apakah ada orang. Setelah itu, lampu menyala saat ruangan gelap dan kipas menyala saat suhu di atas 26 °C. Sensor jarak di atas layar membunyikan alarm saat kepala terlalu dekat. Lampu juga punya tombol manual.">A motion sensor checks whether someone is there. Then the lamp turns on when the room is dark, and the fan starts above 26 °C. A distance sensor above the screen sounds an alarm when your head gets too close. The lamp also has a manual switch.</p>
+          <form class="controls" autocomplete="off">
+            <label class="check"><input type="checkbox" name="occupied" checked> <span data-id="Ada orang di meja">Someone is at the desk</span></label>
+            <label><span><span data-id="Cahaya ruangan">Room light</span>: <output name="lightValue"></output></span>
+              <input type="range" name="light" min="0" max="100" value="25"></label>
+            <label><span><span data-id="Suhu">Temperature</span>: <output name="temperatureValue"></output></span>
+              <input type="range" name="temperature" min="18" max="36" value="29"></label>
+            <label><span><span data-id="Jarak ke layar">Distance to screen</span>: <output name="distanceValue"></output></span>
+              <input type="range" name="distance" min="5" max="100" value="70"></label>
+            <label><span data-id="Tombol lampu">Lamp switch</span>
+              <select name="lampMode">
+                <option value="auto" data-id="Otomatis">Automatic</option>
+                <option value="on" data-id="Nyala">On</option>
+                <option value="off" data-id="Mati">Off</option>
+              </select></label>
+          </form>
         </div>
-    </nav>
 
-    <section id="home" class="pt-48 pb-24 px-6 max-w-6xl mx-auto min-h-screen flex flex-col justify-center">
-        <div class="flex flex-col md:flex-row items-center justify-center gap-16">
-            <div class="w-64 h-64 md:w-80 md:h-80 shrink-0 animate-profile">
-                <div class="relative w-full h-full">
-                    <div class="absolute inset-0 bg-blue-600 rounded-[3rem] blur-2xl opacity-10"></div>
-                    <img src="tubagus-profil.png" alt="Tubagus Muhammad Raihan" class="relative z-10 w-full h-full object-cover rounded-[3rem] border-4 border-white shadow-2xl">
-                </div>
-            </div>
-            <div class="flex-1 text-center md:text-left" data-aos="fade-up">
-                <h1 class="text-4xl md:text-6xl font-extrabold mb-4 text-slate-900 leading-tight">Tubagus Muhammad Raihan</h1>
-                <h2 class="text-xl md:text-2xl font-semibold text-blue-600 mb-6 italic uppercase">Digital Business Student | Associate Data Scientist</h2>
-                <p class="text-lg text-slate-500 mb-8 max-w-xl leading-relaxed mx-auto md:mx-0">Exploring AI, data analytics, and digital technology to solve real-world problems.</p>
-                <div class="flex flex-wrap justify-center md:justify-start gap-4">
-                    <a href="#projects" class="bg-blue-600 text-white px-8 py-3 rounded-full font-bold hover:bg-blue-700 transition shadow-lg shadow-blue-200">View Projects</a>
-                    <a href="#contact" class="bg-white text-slate-700 border border-slate-200 px-8 py-3 rounded-full font-bold hover:bg-slate-50 transition">Contact Me</a>
-                </div>
-            </div>
+        <div>
+          <svg class="scene" viewBox="0 0 480 300" role="img" aria-label="Desk with a lamp, a laptop, and a fan" xmlns="http://www.w3.org/2000/svg">
+            <path class="glow" d="M142 92L62 220H252L176 92Z" fill="#f4b740" fill-opacity=".35"/>
+            <g class="person" fill="#1f4b8f">
+              <circle cx="262" cy="112" r="27"/>
+              <path d="M208 220V192a40 40 0 0 1 40-40h28a40 40 0 0 1 40 40v28Z"/>
+            </g>
+            <path d="M212 164H312V213H212ZM202 213H322V220H202Z" fill="#4d5b73"/>
+            <circle cx="262" cy="164" r="6" fill="#10203c"/>
+            <path class="alarm" d="M200 150a62 62 0 0 0 0 40M186 142a84 84 0 0 0 0 56M324 150a62 62 0 0 1 0 40M338 142a84 84 0 0 1 0 56" fill="none" stroke="#c8321f" stroke-width="5" stroke-linecap="round"/>
+            <path d="M40 220H440V234H40ZM66 234H80V290H66ZM400 234H414V290H400Z" fill="#10203c"/>
+            <path d="M84 220V104L150 68" fill="none" stroke="#10203c" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M66 213H104V220H66Z" fill="#10203c"/>
+            <path d="M142 60H172L186 92H130Z" fill="#10203c"/>
+            <circle class="bulb" cx="158" cy="95" r="9" fill="#ccd6e4"/>
+            <path d="M372 160H380V213H398V220H354V213H372Z" fill="#10203c"/>
+            <circle cx="376" cy="128" r="42" fill="#edf2f8" stroke="#10203c" stroke-width="5"/>
+            <g class="blades" fill="#1f4b8f">
+              <circle cx="376" cy="128" r="34" fill="none"/>
+              <ellipse cx="376" cy="110" rx="9" ry="16"/>
+              <ellipse cx="376" cy="110" rx="9" ry="16" transform="rotate(120 376 128)"/>
+              <ellipse cx="376" cy="110" rx="9" ry="16" transform="rotate(240 376 128)"/>
+            </g>
+            <circle cx="376" cy="128" r="6" fill="#10203c"/>
+          </svg>
+          <p class="status" role="status"></p>
+          <pre class="source" tabindex="0" aria-label="JavaScript source"><code></code></pre>
+          <p class="note" data-id="Simulasi ini ditulis ulang dalam JavaScript untuk halaman ini. Batas cahaya 40% hanya contoh. Jarak 50 cm mengikuti panduan OSHA untuk monitor.">This simulation is rewritten in JavaScript for this page. The 40% light limit is an example. The 50 cm distance follows OSHA guidance for monitors.</p>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <section id="about" class="py-24 bg-white/60 backdrop-blur-sm border-y border-slate-100 flex justify-center">
-        <div class="max-w-4xl mx-auto px-6" data-aos="fade-up">
-            <h2 class="text-3xl font-bold mb-10 text-center uppercase tracking-widest text-slate-800">About Me</h2>
-            <div class="space-y-6 text-lg text-slate-600 leading-relaxed text-center">
-                <p>Halo Saya Tubagus mahasiswa Bisnis Digital Universitas Lampung dengan IPK 3.85. Saya memiliki ketertarikan besar pada kecerdasan buatan, analitik data, dan pemanfaatan teknologi digital yang terintegrasi untuk membantu efisiensi bisnis maupun memberikan solusi inovatif di ranah sosial.</p>
-                <p>Saya memiliki antusiasme yang tinggi untuk mengeksplorasi berbagai perangkat teknologi terbaru yang dapat menyederhanakan pekerjaan. Sejauh ini pengalaman praktik saya meliputi perancangan dan pembangunan website, perancangan prototype aplikasi (UI/UX), hingga melakukan pengolahan dan analisis data yang mendalam.</p>
-                <p>Di luar sisi akademik, pengalaman saya di lapangan sebagai mitra Shopee Food telah membentuk kedisiplinan tingkat tinggi serta memberikan saya perspektif yang sangat berharga mengenai bagaimana sebuah produk teknologi menyentuh dan digunakan oleh masyarakat secara nyata di kehidupan sehari-hari.</p>
-            </div>
+  <section class="wrap section">
+    <h2 data-id="Proyek lain">More work</h2>
+
+    <article class="project">
+      <img src="images/umkm-catalog.jpg" width="1100" height="886" loading="lazy" alt="Business catalog showing photos of local shops" data-id-alt="Katalog usaha yang menampilkan foto toko setempat">
+      <div>
+        <h3 data-id="Katalog UMKM desa">Village business catalog</h3>
+        <p data-id="Direktori online berisi 50 usaha kecil di Desa Way Tataan. Teman satu tim membantu mendata usaha di lapangan, dan saya membuat websitenya sendiri. 2026.">An online directory of 50 small businesses in Way Tataan, Indonesia. Teammates helped collect the data, and I built the website myself. 2026.</p>
+        <p><a href="https://kknwaytataan2026.github.io/umkm-way-tataan/" data-id="Buka katalog">Open the catalog</a></p>
+      </div>
+    </article>
+
+    <article class="project">
+      <img src="images/siger-waste.jpg" width="1100" height="590" loading="lazy" alt="Siger Waste home page with straw, coconut shell, and coffee husk categories" data-id-alt="Halaman utama Siger Waste dengan kategori jerami, batok kelapa, dan kulit kopi">
+      <div>
+        <h3>Siger Waste</h3>
+        <p data-id="Konsep marketplace yang menghubungkan petani dengan usaha yang bisa mengolah limbah pertanian. Saya membuat prototipenya sendiri dengan alat AI.">A marketplace concept that connects farmers with businesses that can reuse farm waste. I made the prototype on my own with AI tools.</p>
+        <p><a href="https://pride-haven-56473216.figma.site/" data-id="Buka prototipe">Open the prototype</a></p>
+      </div>
+    </article>
+
+    <div class="small">
+      <article>
+        <img src="images/advibe.jpg" width="1066" height="600" loading="lazy" alt="AdVibe form for ad cost, sales, impressions, and clicks" data-id-alt="Formulir AdVibe untuk biaya iklan, penjualan, tayangan, dan klik">
+        <h3>AdVibe Analytics Assistant</h3>
+        <p data-id="Demo web yang menghitung CTR dan ROAS dari angka iklan, lalu menampilkan saran sesuai hasilnya. Saya membuatnya dengan prompt di Google AI Studio untuk tantangan Juara Vibe Coding. 2026.">A web demo that calculates CTR and ROAS from ad numbers, then shows advice to match the result. I built it by prompting Google AI Studio for the Juara Vibe Coding challenge. In Indonesian. 2026.</p>
+        <p><a href="advibe/index.html" data-id="Buka demo">Open the demo</a></p>
+      </article>
+      <article>
+        <img src="images/gotong.jpg" width="972" height="547" loading="lazy" alt="Four GOTONG screens: start, home, donation details, and payment method" data-id-alt="Empat layar GOTONG: awal, beranda, detail donasi, dan metode pembayaran">
+        <h3>GOTONG</h3>
+        <p data-id="Prototipe aplikasi penggalangan dana pendidikan, dirancang di Figma. 2025.">A prototype of a crowdfunding app for education, designed in Figma. 2025.</p>
+        <p><a href="https://www.figma.com/proto/u5A7OiKpKnro5xG5JK7Bvi/Tubagus-Muhammad-Raihan_2311012071_Crowd-Funding?node-id=37-22&amp;starting-point-node-id=37%3A22" data-id="Buka prototipe">Open the prototype</a></p>
+      </article>
+      <article>
+        <img src="images/login-page.jpg" width="617" height="408" loading="lazy" alt="Login page with a photo of an orange sofa beside the form" data-id-alt="Halaman login dengan foto sofa oranye di samping formulir">
+        <h3 data-id="Halaman login dan pendaftaran">Login and signup pages</h3>
+        <p data-id="Latihan desain untuk website furnitur, dibuat di Figma dengan merek Dekoruma sebagai contoh. Bukan pekerjaan resmi untuk Dekoruma. 2025.">A practice design for a furniture website, made in Figma with the Dekoruma brand as an example. Not commissioned by Dekoruma. 2025.</p>
+        <p><a href="https://www.figma.com/proto/bDbF3fyQ55ofWALQSEwcj2/Login-Website_TBG.-MUH-RAIHAN-MAHDI-MASYAPUTRA?node-id=4-1895&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=0%3A1" data-id="Buka prototipe">Open the prototype</a></p>
+      </article>
+    </div>
+  </section>
+
+  <section class="tinted" id="services">
+    <div class="wrap section">
+      <h2 data-id="Yang bisa saya kerjakan">What I can do for you</h2>
+      <dl class="rows">
+        <div>
+          <dt data-id="Website dan prototipe">Websites and prototypes</dt>
+          <dd data-id="Halaman profil, katalog, landing page, dan prototipe aplikasi yang nyaman dibuka di HP. Saya memakai alat AI saat menulis kode.">Profile pages, catalogs, landing pages, and app prototypes that work well on phones. I use AI tools when writing code.</dd>
         </div>
-    </section>
-
-    <section id="projects" class="py-24 max-w-6xl mx-auto px-6">
-        <h2 class="text-3xl font-bold mb-16 text-center uppercase tracking-widest text-slate-800" data-aos="fade-up">Featured Projects</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
-            
-            <a href="https://pride-haven-56473216.figma.site/" target="_blank" class="project-card rounded-[2.5rem] overflow-hidden shadow-sm" data-aos="fade-up">
-                <img src="siger-web.jpg" alt="Siger Waste" class="w-full h-56 object-cover object-top">
-                <div class="p-8 flex-1">
-                    <h3 class="text-2xl font-bold mb-2 uppercase text-slate-800">Siger Waste</h3>
-                    <p class="text-blue-600 text-[10px] font-bold mb-4 uppercase italic">AI Marketplace</p>
-                    <p class="text-slate-600 text-sm leading-relaxed">Siger Waste adalah platform marketplace digital yang mengintegrasikan teknologi kecerdasan buatan (AI) untuk mengatasi masalah limbah pertanian. Platform ini menjembatani petani dengan UMKM atau industri kreatif agar limbah (seperti jerami atau batok kelapa) dapat diolah menjadi produk bernilai ekonomi tinggi. Dilengkapi dengan sistem rekomendasi AI untuk menentukan potensi pengolahan limbah terbaik.</p>
-                </div>
-            </a>
-            
-            <a href="https://kknwaytataan2026.github.io/umkm-way-tataan/" target="_blank" class="project-card rounded-[2.5rem] overflow-hidden shadow-sm" data-aos="fade-up" data-aos-delay="100">
-                <img src="katalog-desa.png" alt="Katalog UMKM" class="w-full h-56 object-cover object-top">
-                <div class="p-8 flex-1">
-                    <h3 class="text-2xl font-bold mb-2 uppercase text-slate-800">Katalog 50 UMKM</h3>
-                    <p class="text-green-600 text-[10px] font-bold mb-4 uppercase italic">Digitalization</p>
-                    <p class="text-slate-600 text-sm leading-relaxed">Proyek nyata digitalisasi tingkat desa yang dilaksanakan selama program Kuliah Kerja Nyata (KKN) di Desa Way Tataan. Membangun sebuah website direktori responsif yang berisi profil lengkap dari 61 Usaha Mikro Kecil dan Menengah (UMKM) lokal. Proyek ini bertujuan kuat untuk memperluas jangkauan pasar desa dan meningkatkan visibilitas mereka di ranah digital.</p>
-                </div>
-            </a>
-            
-            <a href="https://www.figma.com/proto/u5A7OiKpKnro5xG5JK7Bvi/Tubagus-Muhammad-Raihan_2311012071_Crowd-Funding?node-id=37-22&starting-point-node-id=37%3A22&t=rSGfvZxngV6ECRNG-1" target="_blank" class="project-card rounded-[2.5rem] overflow-hidden shadow-sm" data-aos="fade-up">
-                <img src="gotong-app.jpg" alt="GOTONG" class="w-full h-56 object-cover object-top">
-                <div class="p-8 flex-1">
-                    <h3 class="text-2xl font-bold mb-2 uppercase text-slate-800">GOTONG App</h3>
-                    <p class="text-purple-600 text-[10px] font-bold mb-4 uppercase italic">UI/UX Social Crowdfunding</p>
-                    <p class="text-slate-600 text-sm leading-relaxed">Merancang prototype aplikasi mobile untuk penggalangan dana (crowdfunding) di sektor pendidikan. Aplikasi ini didesain secara khusus untuk memudahkan donatur dalam membantu pemerataan kualitas fasilitas sekolah dan memberikan dukungan finansial bagi anak-anak di daerah pelosok. Fokus desain ada pada kemudahan proses donasi, transparansi penggunaan dana, dan kenyamanan pengguna.</p>
-                </div>
-            </a>
-            
-            <a href="https://www.canva.com/design/DAGTdeyKoGk/kpmxKpS2PGKmH4r2G_-UYQ/edit?utm_content=DAGTdeyKoGk&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" target="_blank" class="project-card rounded-[2.5rem] overflow-hidden shadow-sm" data-aos="fade-up" data-aos-delay="100">
-                <img src="ayam-bakar-natar.jpg" alt="Ayam Bakar Madu" class="w-full h-56 object-cover object-top">
-                <div class="p-8 flex-1">
-                    <h3 class="text-2xl font-bold mb-2 uppercase text-slate-800">Ayam Bakar Bunda Silfi</h3>
-                    <p class="text-orange-600 text-[10px] font-bold mb-4 uppercase italic">Digital Branding Strategy</p>
-                    <p class="text-slate-600 text-sm leading-relaxed">Sebuah inisiatif pembaruan merek (rebranding) dan digitalisasi strategi pemasaran untuk UMKM kuliner lokal. Proses pengerjaan mencakup restrukturisasi identitas visual bisnis, penyusunan strategi konten untuk media sosial, serta pembuatan landing page interaktif. Catatan: Landing page pemasaran saat ini nonaktif, namun keseluruhan dokumentasi presentasi pengerjaan dapat dilihat melalui tautan portofolio ini.</p>
-                </div>
-            </a>
-
+        <div>
+          <dt data-id="Bahasa Indonesia">Indonesian language</dt>
+          <dd data-id="Memeriksa terjemahan Inggris ke Indonesia, mengoreksi teks, transkripsi, dan rekaman suara oleh penutur asli.">English to Indonesian translation review, proofreading, transcription, and voice recording by a native speaker.</dd>
         </div>
-    </section>
-
-    <section id="certification" class="py-24 bg-slate-50/50 flex justify-center">
-        <div class="max-w-4xl mx-auto px-6 w-full">
-            <h2 class="text-3xl font-bold mb-12 text-center uppercase tracking-widest text-slate-800" data-aos="fade-up">Official Certification</h2>
-            <div class="bg-white p-8 md:p-12 rounded-[3rem] border border-blue-100 flex flex-col md:flex-row items-center gap-10 shadow-xl" data-aos="zoom-in">
-                <div class="w-24 h-24 md:w-32 md:h-32 shrink-0 flex items-center justify-center bg-blue-600 rounded-3xl text-white text-5xl shadow-lg shadow-blue-200"><i class="fa-solid fa-award"></i></div>
-                <div class="flex-1 text-center md:text-left">
-                    <h3 class="text-2xl font-bold mb-2 text-slate-800 uppercase">Associate Data Scientist</h3>
-                    <p class="text-blue-600 text-sm mb-4 font-bold uppercase tracking-wider">Digital Talent Scholarship Kominfo RI</p>
-                    <p class="text-slate-600 text-sm leading-relaxed mb-6">Berhasil menyelesaikan program pelatihan intensif dan sertifikasi kompetensi resmi dari Kementerian Komunikasi dan Informatika Republik Indonesia. Pelatihan ini memvalidasi keahlian analitis dalam pemrosesan data mentah, penggunaan statistik tingkat lanjut, serta penerapan model Machine Learning untuk memecahkan permasalahan dan prediksi bisnis secara akurat dan efisien.</p>
-                    <div class="flex flex-wrap gap-4 justify-center md:justify-start">
-                        <a href="https://www.linkedin.com/in/tbgmuhammadraihanmahdimasyaputra" target="_blank" class="bg-slate-900 text-white px-6 py-2 rounded-xl text-xs font-bold hover:bg-blue-600 transition shadow-md">Verify LinkedIn</a>
-                        <a href="https://drive.google.com/drive/folders/1u96xiyyRGoGygKvrB65pRDJ9S0rWDwPT?usp=drive_link" target="_blank" class="border border-slate-300 px-6 py-2 rounded-xl text-xs font-bold hover:bg-slate-50 transition">View Certificate</a>
-                    </div>
-                </div>
-            </div>
+        <div>
+          <dt data-id="Data dan spreadsheet">Data and spreadsheets</dt>
+          <dd data-id="Entri data, pelabelan, dan perapian data di Excel, serta analisis dasar dengan Python.">Data entry, labeling, and cleanup in Excel, plus basic analysis in Python.</dd>
         </div>
-    </section>
+      </dl>
+    </div>
+  </section>
 
-    <section id="skills" class="py-24 bg-white border-t border-slate-100">
-        <div class="max-w-6xl mx-auto px-6 text-center">
-            <h2 class="text-3xl font-bold mb-16 uppercase tracking-widest text-slate-800">Skills Tools</h2>
-            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
-                <div class="skill-card p-6 rounded-3xl"><i class="fa-brands fa-python text-4xl mb-3" style="color: #3776AB;"></i><p class="font-bold text-xs uppercase">Python</p></div>
-                <div class="skill-card p-6 rounded-3xl"><i class="fa-solid fa-chart-pie text-4xl mb-3" style="color: #4285F4;"></i><p class="font-bold text-xs uppercase">Looker</p></div>
-                <div class="skill-card p-6 rounded-3xl"><i class="fa-solid fa-laptop-code text-4xl mb-3" style="color: #F9AB00;"></i><p class="font-bold text-xs uppercase">Colab</p></div>
-                <div class="skill-card p-6 rounded-3xl"><i class="fa-solid fa-database text-4xl mb-3" style="color: #FF8C00;"></i><p class="font-bold text-xs uppercase">RapidMiner</p></div>
-                <div class="skill-card p-6 rounded-3xl"><i class="fa-brands fa-html5 text-4xl mb-3" style="color: #E34F26;"></i><p class="font-bold text-xs uppercase">HTML</p></div>
-                <div class="skill-card p-6 rounded-3xl"><i class="fa-brands fa-figma text-4xl mb-3" style="color: #A259FF;"></i><p class="font-bold text-xs uppercase">UI/UX</p></div>
-                <div class="skill-card p-6 rounded-3xl"><i class="fa-solid fa-palette text-4xl mb-3" style="color: #00C4CC;"></i><p class="font-bold text-xs uppercase">Canva</p></div>
-                <div class="skill-card p-6 rounded-3xl"><i class="fa-solid fa-scissors text-4xl mb-3" style="color: #000000;"></i><p class="font-bold text-xs uppercase">CapCut</p></div>
-                <div class="skill-card p-6 rounded-3xl"><i class="fa-solid fa-file-excel text-4xl mb-3" style="color: #1D6F42;"></i><p class="font-bold text-xs uppercase">Excel</p></div>
-                <div class="skill-card p-6 rounded-3xl"><i class="fa-solid fa-file-word text-4xl mb-3" style="color: #2B579A;"></i><p class="font-bold text-xs uppercase">Word</p></div>
-                <div class="skill-card p-6 rounded-3xl"><i class="fa-solid fa-chart-line text-4xl mb-3" style="color: #E37400;"></i><p class="font-bold text-xs uppercase">Analytics</p></div>
-                <div class="skill-card p-6 rounded-3xl"><i class="fa-solid fa-terminal text-4xl mb-3" style="color: #007ACC;"></i><p class="font-bold text-xs uppercase">VS Code</p></div>
-            </div>
-        </div>
-    </section>
+  <section class="wrap section" id="background">
+    <h2 data-id="Profil">Background</h2>
+    <dl class="rows">
+      <div>
+        <dt>Google Student Ambassador</dt>
+        <dd>
+          <p data-id="Satu dari sekitar 2.000 mahasiswa yang terpilih dari lebih dari 81.000 pendaftar di Indonesia. Saya mengadakan dua sesi di kampus tentang Gemini dan cara memakai AI untuk belajar.">One of about 2,000 students chosen from more than 81,000 applicants in Indonesia. I ran two campus sessions on Gemini and using AI for study.</p>
+          <p class="note" data-id="April sampai Juli 2026">April to July 2026</p>
+        </dd>
+      </div>
+      <div>
+        <dt data-id="Sertifikat Associate Data Scientist">Certified Associate Data Scientist</dt>
+        <dd>
+          <p data-id="Lulus uji kompetensi dari BNSP, badan sertifikasi profesi nasional Indonesia, setelah 67 jam pelatihan.">Passed the assessment by BNSP, Indonesia's national professional certification body, after 67 hours of training.</p>
+          <p><a href="https://drive.google.com/drive/folders/1u96xiyyRGoGygKvrB65pRDJ9S0rWDwPT?usp=drive_link" data-id="Lihat sertifikat">View the certificate</a></p>
+          <p class="note" data-id="Agustus 2024, berlaku tiga tahun">August 2024, valid for three years</p>
+        </dd>
+      </div>
+      <div>
+        <dt data-id="S1 Bisnis Digital">Bachelor's in Digital Business</dt>
+        <dd>
+          <p data-id="Universitas Lampung, IPK 3,87 dari 4,00. Semua mata kuliah selesai, sekarang mengerjakan skripsi.">Universitas Lampung, GPA 3.87 out of 4.00. Coursework finished, now writing my thesis.</p>
+          <p class="note" data-id="Agustus 2023 sampai sekarang">August 2023 to present</p>
+        </dd>
+      </div>
+    </dl>
+  </section>
+</main>
 
-    <footer id="contact" class="py-24 bg-slate-900 text-white text-center">
-        <div class="max-w-4xl mx-auto px-6">
-            <h3 class="text-xl font-bold mb-8 uppercase tracking-widest">Connect with Me</h3>
-            <div class="flex justify-center gap-8 mb-12">
-                <a href="mailto:muhraihan828@gmail.com" class="text-4xl transition transform hover:scale-125 color-gmail"><i class="fa-solid fa-envelope"></i></a>
-                <a href="https://wa.me/6281373394120" target="_blank" class="text-4xl transition transform hover:scale-125 color-whatsapp"><i class="fa-brands fa-whatsapp"></i></a>
-                <a href="https://www.instagram.com/tbgmrhn_?igsh=YnRrMW1lMnY3N2Jk" target="_blank" class="text-4xl transition transform hover:scale-125 color-instagram"><i class="fa-brands fa-instagram"></i></a>
-                <a href="https://www.linkedin.com/in/tbgmuhammadraihanmahdimasyaputra" target="_blank" class="text-4xl transition transform hover:scale-125 color-linkedin"><i class="fa-brands fa-linkedin"></i></a>
-            </div>
-            <p class="text-[10px] text-slate-500 font-bold uppercase tracking-[5px]">Tubagus Muhammad Raihan 2026</p>
-        </div>
-    </footer>
+<footer class="contact" id="contact">
+  <div class="wrap section">
+    <h2 data-id="Ada proyek untuk saya?">Have a project for me?</h2>
+    <p class="lead" data-id="Ceritakan apa yang perlu dikerjakan, tenggatnya, dan anggarannya.">Tell me what needs doing, when it's due, and your budget.</p>
+    <div class="mail-row">
+      <a class="mail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=muhraihan828@gmail.com" target="_blank" rel="noopener">muhraihan828@gmail.com</a>
+      <button class="copy" type="button" data-id="Salin alamat">Copy address</button>
+    </div>
+    <div class="links">
+      <a href="https://github.com/tbgmuhraihan">GitHub</a>
+      <a href="https://www.linkedin.com/in/tbgmuhammadraihanmahdimasyaputra">LinkedIn</a>
+      <a href="https://wa.me/6281373394120">WhatsApp</a>
+    </div>
+  </div>
+</footer>
 
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>AOS.init({ duration: 800, once: true });</script>
 </body>
 </html>
